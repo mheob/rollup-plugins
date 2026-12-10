@@ -25,7 +25,7 @@
 		"@mheob/commitlint-config": "^1.2.5",
 		"@mheob/eslint-config": "^9.1.0",
 		"@mheob/prettier-config": "^3.5.0",
-		"commitizen": "^4.3.2",
+		"commitizen": "^5.1.0",
 		"cz-git": "^1.14.0",
 		"eslint": "catalog:",
 		"husky": "^9.1.7",

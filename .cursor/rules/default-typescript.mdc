@@ -11,7 +11,7 @@ alwaysApply: false
 ## Key Principles
 
 - Use TypeScript for all code. Prefer interfaces over types.
-- Follow the ESLint rules.
+- Follow the OXLint rules (`vp lint`).
 - Use "function" keyword for pure functions.
 - File structure: Exported component, subcomponents, helpers, static content, types.
 - Avoid unnecessary curly braces in conditional statements.

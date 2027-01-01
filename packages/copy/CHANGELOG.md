@@ -1,5 +1,11 @@
 # @mheob/rollup-plugin-copy
 
+## 1.1.0
+
+### Minor Changes
+
+- [#59](https://github.com/mheob/rollup-plugins/pull/59) ([@mheob](https://github.com/mheob)): Support Rollup 5 next to Rollup 4. Update `glob` to version 15, which fixes its known security advisories.
+
 ## 1.0.4
 
 ### Patch Changes

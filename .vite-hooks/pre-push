@@ -1,0 +1,9 @@
+# CI checks pull requests itself; a push there needs no local check.
+[ -n "$CI" ] && exit 0
+# Git sets GIT_DIR for a hook, in a linked worktree to the worktree's own Git directory; with it set,
+# `changeset status` misses the changesets of the branch. Let every command below find the repository
+# from the current directory.
+unset GIT_DIR GIT_WORK_TREE
+# Fails when a package changed without a changeset. For a change without a user-facing effect,
+# add an empty one: `pnpm changeset --empty`.
+pnpm exec changeset status --since=origin/main

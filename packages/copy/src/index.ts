@@ -1,4 +1,5 @@
-/* eslint-disable unicorn/prevent-abbreviations */
+// The sync calls only touch the matched files, one after the other.
+/* oxlint-disable node/no-sync */
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,11 +21,17 @@ import type { Plugin } from 'rollup';
 async function listFiles(
 	fromGlob: string,
 	rootDir: string,
-	ignore?: string | string[],
+	ignore?: string | readonly string[],
 ): Promise<string[]> {
-	const files = await glob(fromGlob, { cwd: rootDir, dot: true, ignore });
-	const filesWithDirs = files.map(filePath => path.resolve(rootDir, filePath));
-	const filesWithOutDirs = filesWithDirs.filter(filePath => !fs.lstatSync(filePath).isDirectory());
+	const files = await glob(fromGlob, {
+		cwd: rootDir,
+		dot: true,
+		ignore: typeof ignore === 'string' ? ignore : [...(ignore ?? [])],
+	});
+	const filesWithDirs = files.map((filePath) => path.resolve(rootDir, filePath));
+	const filesWithOutDirs = filesWithDirs.filter(
+		(filePath) => !fs.lstatSync(filePath).isDirectory(),
+	);
 
 	return filesWithOutDirs;
 }
@@ -38,12 +45,12 @@ async function listFiles(
  * @returns A list of file paths.
  */
 async function patternsToFiles(
-	inPatterns: string | string[],
+	inPatterns: string | readonly string[],
 	rootDir: string,
-	exclude: string | string[],
+	exclude: string | readonly string[],
 ): Promise<string[]> {
 	const patterns = typeof inPatterns === 'string' ? [inPatterns] : inPatterns;
-	const listFilesPromises = patterns.map(pattern => listFiles(pattern, rootDir, exclude));
+	const listFilesPromises = patterns.map(async (pattern) => listFiles(pattern, rootDir, exclude));
 	const arrayOfFilesArrays = await Promise.all(listFilesPromises);
 	const files: string[] = [];
 
@@ -57,9 +64,9 @@ async function patternsToFiles(
 }
 
 interface CopyPluginOptions {
-	exclude: string | string[];
-	patterns: string | string[];
-	rootDir?: string;
+	readonly exclude: string | readonly string[];
+	readonly patterns: string | readonly string[];
+	readonly rootDir?: string;
 }
 
 /**
@@ -83,6 +90,8 @@ interface CopyPluginOptions {
  */
 export default function copy({
 	exclude,
+	// Plain JavaScript configs can leave it out.
+	// oxlint-disable-next-line typescript/no-useless-default-assignment
 	patterns = [],
 	rootDir = process.cwd(),
 }: CopyPluginOptions): Plugin {
@@ -96,7 +105,7 @@ export default function copy({
 				this.addWatchFile(filePath);
 			}
 		},
-		async generateBundle() {
+		generateBundle() {
 			for (const filePath of filesToCopy) {
 				const fileName = path.relative(resolvedRootDir, filePath);
 				try {
@@ -107,8 +116,9 @@ export default function copy({
 					});
 				} catch (error) {
 					this.error(
-						`Failed to read file: ${filePath}\n` +
-							`${error instanceof Error ? error.message : String(error)}`,
+						`Failed to read file: ${filePath}\n${
+							error instanceof Error ? error.message : String(error)
+						}`,
 					);
 				}
 			}

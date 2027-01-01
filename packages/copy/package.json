@@ -3,42 +3,40 @@
 	"version": "1.0.4",
 	"description": "A Rollup plugin that copies asset files while preserving the relative folder structure.",
 	"keywords": [
-		"rollup",
+		"copy",
 		"plugin",
-		"copy"
+		"rollup"
 	],
 	"homepage": "https://github.com/mheob/rollup-plugins/tree/main/packages/copy",
 	"bugs": "https://github.com/mheob/rollup-plugins/issues",
+	"license": "MIT",
+	"author": "Alexander Böhm <tools@boehm.work>",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/mheob/rollup-plugins"
 	},
-	"license": "MIT",
-	"author": "Alexander Böhm <tools@boehm.work>",
-	"type": "module",
-	"main": "dist/index.js",
-	"types": "dist/index.d.ts",
 	"files": [
 		"dist"
 	],
-	"scripts": {
-		"build": "tsup src/index.ts --clean --dts --minify --format esm",
-		"lint": "eslint . --fix"
-	},
-	"dependencies": {
-		"glob": "^13.0.6"
-	},
-	"devDependencies": {
-		"@types/node": "^24.19.2",
-		"eslint": "catalog:",
-		"rollup": "^4.64.12",
-		"tsup": "^8.5.1",
-		"typescript": "catalog:"
-	},
-	"peerDependencies": {
-		"rollup": "^4.40.0"
-	},
+	"type": "module",
+	"main": "dist/index.js",
+	"types": "dist/index.d.ts",
 	"publishConfig": {
 		"access": "public"
+	},
+	"scripts": {
+		"build": "vp pack"
+	},
+	"dependencies": {
+		"glob": "catalog:"
+	},
+	"devDependencies": {
+		"@types/node": "catalog:",
+		"rollup": "catalog:",
+		"typescript": "catalog:",
+		"vite-plus": "catalog:"
+	},
+	"peerDependencies": {
+		"rollup": "catalog:peers"
 	}
 }
